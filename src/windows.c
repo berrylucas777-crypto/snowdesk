@@ -118,12 +118,14 @@ static void showMenu(void){
         if(i)swprintf(label,64,L"每 %d 分钟休息 2 分钟",breakChoices[i]);
         AppendMenuW(rest,breakMinutes==breakChoices[i]?MF_CHECKED:0,20+i,label);
     }
+    AppendMenuW(rest,MF_SEPARATOR,0,NULL);AppendMenuW(rest,0,19,L"立即体验一次（2 分钟）");
     AppendMenuW(more,MF_POPUP,(UINT_PTR)rest,L"覆雪休息");
     AppendMenuW(menu,MF_POPUP,(UINT_PTR)more,L"更多设置");
     AppendMenuW(menu,MF_SEPARATOR,0,NULL);AppendMenuW(menu,0,5,L"退出初雪桌面");
     HWND foreground=GetForegroundWindow();SetForegroundWindow(overlay);
     int id=TrackPopupMenu(menu,TPM_RETURNCMD|TPM_RIGHTBUTTON,p.x,p.y,0,overlay,NULL);DestroyMenu(menu);
     if(foreground&&foreground!=overlay)SetForegroundWindow(foreground);
+    if(id==19){startSnowBreak(GetTickCount64()/1000.);return;}
     if(id>=20&&id<25){
         DWORD minutes=breakChoices[id-20];scheduleBreak(minutes,GetTickCount64()/1000.);
         RegSetKeyValueW(HKEY_CURRENT_USER,prefPath,L"BreakInterval",REG_DWORD,&minutes,sizeof(minutes));
@@ -136,6 +138,7 @@ static LRESULT CALLBACK procedure(HWND w,UINT msg,WPARAM wp,LPARAM lp){
     if(restoreTray&&msg==restoreTray){Shell_NotifyIconW(NIM_ADD,&tray);return 0;}
     switch(msg){
         case WM_APP+1:if(lp==WM_RBUTTONUP||lp==WM_LBUTTONUP)showMenu();return 0;
+        case WM_MOUSEHWHEEL:if(resting)swipeSnow((short)HIWORD(wp)*.25f);return 0;
         case WM_TIMER:paintFrame();return 0;
         case WM_DISPLAYCHANGE:resetSurface();return 0;
         case WM_MOUSEACTIVATE:return resting?MA_ACTIVATE:MA_NOACTIVATE;

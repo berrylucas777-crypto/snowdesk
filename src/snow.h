@@ -4,7 +4,7 @@
 #include <string.h>
 #include <math.h>
 typedef struct { float x,y,r,speed,phase; } Flake;
-typedef struct { int left,right,y,id; float mass; float brushed[64]; } Ledge;
+typedef struct { int left,right,y,id; float mass; float brushed[64],flex[64],velocity[64]; } Ledge;
 typedef struct { float u,size; int id,parts; } Figure;
 static uint32_t *pixels;
 static int W,H,level=1,lights=1,paused,playing,dragging,count,balls;
@@ -43,7 +43,10 @@ static void ledge(Ledge s,int festive){
     for(int x=s.left;x<s.right;x++){
         int local=x-s.left;
         int cell=(int)((float)local*64/(s.right-s.left));
-        float h=fmaxf(0,s.mass-s.brushed[cell])*(.68f+.17f*sinf(local*.063f)+.15f*cosf(local*.113f));
+        float u=(float)local*64/(s.right-s.left)-cell;
+        float shift=s.flex[cell]*(1-u)+s.flex[cell<63?cell+1:cell]*u;
+        float h=fmaxf(0,s.mass-s.brushed[cell])*(.68f+.17f*sinf((local-shift)*.063f)+.15f*cosf((local-shift)*.113f));
+        if(h>0)h=fmaxf(.1f,h+shift*.24f);
         for(int j=0;j<(int)ceilf(h);j++)blend(x,s.y-1-j,j<2?0xd1e6f3:0xf7fcff,fminf(1,h-j));
         if(festive&&lights){
             int y=s.y+3+(int)(2*sinf(local*.055f));
@@ -99,7 +102,7 @@ static void updateRoof(Ledge next,int (*visible)(int)){
     for(int i=0;i<64;i++)if(saved[i].id>0&&!visible(saved[i].id)){
         lostLedge(saved[i]);saved[i]=(Ledge){0};
     }
-    if(roof.id==next.id){next.mass=roof.mass;memcpy(next.brushed,roof.brushed,sizeof(next.brushed));roof=next;return;}
+    if(roof.id==next.id){roof.left=next.left;roof.right=next.right;roof.y=next.y;return;}
     if(roof.id>0){
         if(visible(roof.id))saved[saveIndex++%64]=roof;
         else lostLedge(roof);
@@ -109,9 +112,30 @@ static void updateRoof(Ledge next,int (*visible)(int)){
     }
     roof=next;
 }
+static void shakeLedge(Ledge *ledge,float x,float y,float dx){
+    if(ledge->mass<.2f||fabsf(dx)<4||fabsf(y-ledge->y)>42||x<ledge->left||x>=ledge->right)return;
+    int cell=(int)((x-ledge->left)*64/(ledge->right-ledge->left));
+    float impulse=fmaxf(-75,fminf(75,dx*2));
+    for(int i=cell-3;i<=cell+3;i++){
+        if(i<0||i>=64)continue;
+        ledge->velocity[i]+=impulse*(1-abs(i-cell)*.25f);
+    }
+    float removed=fminf(ledge->mass-ledge->brushed[cell],fabsf(dx)*.018f);
+    if(removed<=0)return;
+    ledge->brushed[cell]+=removed;
+    int n=(int)ceilf(removed*4);
+    for(int j=0;j<n;j++)puff(x+(random01()-.5f)*18,ledge->y-2,impulse+(random01()-.5f)*40,-12-random01()*45,1+random01()*1.6f);
+}
+static void settleLedge(Ledge *s,float dt){
+    for(int i=0;i<64;i++){
+        s->velocity[i]+=(-60*s->flex[i]-7*s->velocity[i])*dt;
+        s->flex[i]+=s->velocity[i]*dt;
+    }
+}
 static void breeze(float x,float y,float dt){
     if(pointerKnown&&dt>0){
         float dx=x-pointerX,dy=y-pointerY;
+        shakeLedge(&roof,x,y,dx);shakeLedge(&ground,x,y,dx);
         if(hypotf(dx,dy)>3){
             windX=x;windY=y;windImpulse=fmaxf(-300,fminf(300,dx/dt*.35f));
         }
@@ -204,6 +228,7 @@ static void render(float dt){
         if(f->r>2)oval(f->x,f->y,f->r*1.45,f->r*1.45,0xe7f4ff,.11);
         oval(f->x,f->y,f->r,f->r,0xf6fbff,.28f+f->r*.21f);
     }
+    settleLedge(&ground,dt);settleLedge(&roof,dt);
     ledge(ground,0);ledge(roof,1);
 
     for(int i=0;i<20;i++){

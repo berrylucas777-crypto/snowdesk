@@ -36,6 +36,9 @@ static int armed;
 -(void)mouseDown:(NSEvent*)e {if(breakEnd)return;NSPoint p=[self point:e];beginRoll(p.x,p.y);}
 -(void)mouseDragged:(NSEvent*)e {if(breakEnd)return;NSPoint p=[self point:e];roll(p.x,p.y);}
 -(void)mouseUp:(NSEvent*)e {if(breakEnd)return;NSPoint p=[self point:e];finishRoll(p.x,p.y);self.window.ignoresMouseEvents=!playing;}
+-(void)scrollWheel:(NSEvent*)e {
+    if(breakEnd)swipeSnow(e.scrollingDeltaX*(e.hasPreciseScrollingDeltas?1:12));
+}
 -(BOOL)acceptsFirstMouse:(NSEvent*)e{return YES;}
 @end
 @interface Host:NSObject<NSApplicationDelegate,NSMenuDelegate>
@@ -51,6 +54,7 @@ static int armed;
 @end
 @implementation Host
 -(void)action:(NSMenuItem*)i {
+    if(i.tag==19){startSnowBreak(NSProcessInfo.processInfo.systemUptime);return;}
     if(i.tag>=20){
         int minutes=breakChoices[i.tag-20];
         scheduleBreak(minutes,NSProcessInfo.processInfo.systemUptime);
@@ -155,6 +159,9 @@ static int armed;
         NSMenuItem *choice=[rest addItemWithTitle:title action:@selector(action:) keyEquivalent:@""];
         choice.tag=20+n;choice.target=self;
     }
+    [rest addItem:NSMenuItem.separatorItem];
+    NSMenuItem *once=[rest addItemWithTitle:@"立即体验一次（2 分钟）" action:@selector(action:) keyEquivalent:@""];
+    once.tag=19;once.target=self;
     NSMenuItem *setting=[options addItemWithTitle:@"覆雪休息" action:nil keyEquivalent:@""];setting.submenu=rest;
     NSMenuItem *more=[[NSMenuItem alloc]initWithTitle:@"更多设置" action:nil keyEquivalent:@""];
     more.submenu=options;[m insertItem:more atIndex:m.numberOfItems-2];
