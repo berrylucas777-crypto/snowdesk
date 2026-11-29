@@ -2,7 +2,7 @@
 
 让雪落在你的窗口上。用鼠标滚出一个雪球，堆个戴红围巾的雪人；关闭窗口，窗沿上的积雪就会洒下来。
 
-**[下载 Mac 版（Intel 和 Apple 芯片）](https://github.com/berrylucas777-crypto/snowdesk/releases/download/v1.1.0/Snowdesk-macOS-Universal-1.1.zip)**　·　**[下载 Windows 版（x64）](https://github.com/berrylucas777-crypto/snowdesk/releases/download/v1.1.0/Snowdesk-Windows-x64-1.1.exe)**
+**[下载 Mac 版（Intel 和 Apple 芯片）](https://github.com/berrylucas777-crypto/snowdesk/releases/download/v1.2.0/Snowdesk-macOS-Universal-1.2.zip)**　·　**[下载 Windows 版（x64）](https://github.com/berrylucas777-crypto/snowdesk/releases/download/v1.2.0/Snowdesk-Windows-x64-1.2.exe)**
 
 Mac 支持 macOS 12 及以上，解压后双击 Snowdesk.app。Windows 10 / 11 x64 双击下载的 EXE。两个版本都可离线使用。Mac 使用本地签名，未经 Apple 公证；Windows 版未签名，首次打开可能遇到系统的来源确认。
 
@@ -20,6 +20,10 @@ Mac 支持 macOS 12 及以上，解压后双击 Snowdesk.app。Windows 10 / 11 x
 ### 调整与退出
 
 菜单里可以切换三档雪量、暂停飘雪、开关圣诞装饰或清雪。玩雪模式中点击“取消堆雪人”或闲置约 30 秒即可恢复点击桌面，完成雪人后也会自动恢复。选择“退出初雪桌面”，雪花、雪人和彩灯随程序一起消失。
+
+窗口移动或缩放时，窗沿会逐帧更新。积雪每 10 分钟自动清一次，堆好的雪人会保留。
+
+“更多设置 → 覆雪休息”默认关闭。选定 15、30、45 或 60 分钟后，软件才会开始计时。到点后主屏会被飘雪覆盖，显示两分钟倒计时，到期会自动恢复桌面。下轮间隔从恢复时开始。选择“关闭”即可停用，设置会在下次启动时保留。这是应用内的主屏休息遮罩，系统账户及其他显示器仍可使用。
 
 本版在主屏幕显示。Mac 已在 Apple 芯片设备上实际运行并验证堆雪人与关窗效果。Windows 包已交叉编译，尚未在 Windows 真机上验证。
 
