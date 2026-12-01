@@ -1,5 +1,7 @@
 # 初雪桌面 Snowdesk
 
+**[让 Agent 一键安装并启动（npx）](INSTALL.md)**
+
 让雪落在你的窗口上。用鼠标滚出一个雪球，堆个戴红围巾的雪人；关闭窗口，窗沿上的积雪就会洒下来。
 
 **[下载 Mac 版（Intel 和 Apple 芯片）](https://github.com/berrylucas777-crypto/snowdesk/releases/download/v1.3.0/Snowdesk-macOS-Universal-1.3.zip)**　·　**[下载 Windows 版（x64）](https://github.com/berrylucas777-crypto/snowdesk/releases/download/v1.3.0/Snowdesk-Windows-x64-1.3.exe)**

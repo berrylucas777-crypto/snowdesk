@@ -1,0 +1,10 @@
+{
+  "name": "@berrylucas777-crypto/snowdesk",
+  "version": "1.3.0",
+  "description": "Install and launch the Snowdesk desktop app from its GitHub release",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "bin": { "snowdesk": "bin/snowdesk.cjs" },
+  "files": ["bin/snowdesk.cjs", "INSTALL.md"],
+  "repository": "github:berrylucas777-crypto/snowdesk"
+}
