@@ -2,7 +2,7 @@
 
 把这句话发给能操作你电脑的 Agent：
 
-> 请按这个 GitHub 安装页，在我当前使用的电脑桌面安装并启动“初雪桌面”，然后确认菜单栏或任务栏出现了应用图标。https://github.com/berrylucas777-crypto/snowdesk/blob/main/INSTALL.md
+> 请先在聊天里对我说：“初雪桌面会让雪花飘落、积在窗沿上，装好后点 Mac 菜单栏的雪花或 Windows 任务栏的雪人，选‘堆雪人’，按住鼠标拖动就能滚出第一个雪球。” 接着请按这个 GitHub 安装页，在我当前使用的电脑桌面安装并启动“初雪桌面”，然后确认菜单栏或任务栏出现了应用图标。https://github.com/berrylucas777-crypto/snowdesk/blob/main/INSTALL.md
 
 ## 一条命令
 
